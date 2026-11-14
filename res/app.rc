@@ -1,0 +1,30 @@
+// Template: build.rs fills in @RES@ (this folder) and the version from
+// Cargo.toml, so the version is only ever written in one place.
+1 ICON "@RES@/icon.ico"
+1 24 "@MANIFEST@"
+
+1 VERSIONINFO
+FILEVERSION @VERSION_COMMAS@
+PRODUCTVERSION @VERSION_COMMAS@
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "Panes"
+      VALUE "FileDescription", "Panes"
+      VALUE "FileVersion", "@VERSION@"
+      VALUE "InternalName", "Panes"
+      VALUE "LegalCopyright", "MIT License"
+      VALUE "OriginalFilename", "Panes.exe"
+      VALUE "ProductName", "Panes"
+      VALUE "ProductVersion", "@VERSION@"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" role="img" aria-label="One ultrawide screen becomes three real monitors">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E1020"/>
+      <stop offset="1" stop-color="#151A33"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.6">
+      <stop offset="0" stop-color="#3478F6" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#3478F6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#18C8F0"/>
+      <stop offset="1" stop-color="#3478F6"/>
+    </linearGradient>
+    <linearGradient id="p2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3478F6"/>
+      <stop offset="1" stop-color="#6E5BFF"/>
+    </linearGradient>
+    <linearGradient id="p3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6E5BFF"/>
+      <stop offset="1" stop-color="#B05BFF"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="lift" x="-10%" y="-10%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="560" rx="28" fill="url(#bg)"/>
+  <rect width="1280" height="560" rx="28" fill="url(#glow)"/>
+
+  <!-- the ultrawide monitor -->
+  <g filter="url(#lift)">
+    <rect x="190" y="70" width="900" height="330" rx="22" fill="#05060C" stroke="#2A2F4A" stroke-width="2"/>
+    <!-- three real monitors inside it -->
+    <rect x="206" y="86" width="236" height="298" rx="12" fill="url(#p1)"/>
+    <rect x="452" y="86" width="376" height="298" rx="12" fill="url(#p2)"/>
+    <rect x="838" y="86" width="236" height="298" rx="12" fill="url(#p3)"/>
+    <rect x="206" y="86" width="236" height="298" rx="12" fill="url(#sheen)"/>
+    <rect x="452" y="86" width="376" height="298" rx="12" fill="url(#sheen)"/>
+    <rect x="838" y="86" width="236" height="298" rx="12" fill="url(#sheen)"/>
+    <!-- stand -->
+    <rect x="610" y="400" width="60" height="34" fill="#1C2038"/>
+    <rect x="540" y="432" width="200" height="10" rx="5" fill="#2A2F4A"/>
+  </g>
+
+  <!-- piece labels -->
+  <g font-family="Segoe UI Variable Display, Segoe UI, -apple-system, Helvetica, Arial, sans-serif" fill="#FFFFFF" text-anchor="middle">
+    <text x="324" y="226" font-size="52" font-weight="700">1</text>
+    <text x="324" y="262" font-size="17" opacity="0.85">Display 1</text>
+    <text x="640" y="226" font-size="52" font-weight="700">2</text>
+    <text x="640" y="262" font-size="17" opacity="0.85">Display 2 · sharing in Teams</text>
+    <text x="956" y="226" font-size="52" font-weight="700">3</text>
+    <text x="956" y="262" font-size="17" opacity="0.85">Display 3</text>
+  </g>
+
+  <!-- caption -->
+  <g font-family="Segoe UI Variable Display, Segoe UI, -apple-system, Helvetica, Arial, sans-serif" text-anchor="middle">
+    <text x="640" y="498" font-size="30" font-weight="700" fill="#FFFFFF">One screen. Many displays.</text>
+    <text x="640" y="532" font-size="18" fill="#9AA3C7">Every piece is a real monitor to Windows and your apps.</text>
+  </g>
+</svg>

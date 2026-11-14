@@ -1,0 +1,35 @@
+name: Bug report
+description: Something doesn't work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time! The diagnostics report below answers most questions at once.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+      placeholder: I started a 3-column split on my ultrawide and the middle piece stayed black.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: In Panes, open **General → Troubleshooting**, click **Copy diagnostics** and paste it here. It contains versions, displays, settings and the recent log. Have a quick look before posting: file paths in the log can show your Windows user name.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: crash
+    attributes:
+      label: Crash report (if any)
+      description: If Panes crashed, paste the newest `crash-*.txt` from `%APPDATA%\Panes\logs`.
+      render: text
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2

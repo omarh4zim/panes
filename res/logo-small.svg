@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- The Panes mark drawn on a 16 px grid for the tray and small icons. -->
+  <defs>
+    <linearGradient id="bg" x1="0.08" y1="0" x2="0.92" y2="1">
+      <stop offset="0" stop-color="#6E5BFF"/>
+      <stop offset="0.5" stop-color="#3478F6"/>
+      <stop offset="1" stop-color="#18C8F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="16" height="16" rx="3.6" fill="url(#bg)"/>
+  <rect x="3" y="3.5" width="4.5" height="9" rx="1.1" fill="#FFFFFF"/>
+  <rect x="8.5" y="3.5" width="4.5" height="4" rx="1.1" fill="#FFFFFF" fill-opacity="0.9"/>
+  <rect x="8.5" y="8.5" width="4.5" height="4" rx="1.1" fill="#FFFFFF" fill-opacity="0.72"/>
+</svg>

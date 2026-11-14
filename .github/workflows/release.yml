@@ -1,0 +1,87 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4.2.2
+
+      - name: Install Rust stable
+        shell: pwsh
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+
+      - name: Verify Cargo.toml version matches tag
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $expected = $tag -replace '^v', ''
+          $line = Select-String -Path Cargo.toml -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1
+          if (-not $line) { throw "No version found in Cargo.toml" }
+          $actual = $line.Matches[0].Groups[1].Value
+          if ($actual -ne $expected) { throw "Cargo.toml version $actual does not match tag $tag" }
+
+      - name: Test
+        run: cargo test --lib
+
+      # The static C runtime comes from .cargo/config.toml.
+      - name: Build release
+        run: cargo build --release
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup -y --no-progress
+
+      - name: Build installer
+        shell: pwsh
+        run: ./installer/build.ps1 -SkipBuild
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $name = "Panes-$tag-windows-x64"
+          New-Item -ItemType Directory -Force dist | Out-Null
+          $setup = "dist/Panes-Setup-$tag.exe"
+          Copy-Item target/installer/Panes-Setup.exe $setup
+          $zip = "dist/$name-portable.zip"
+          Compress-Archive -Path target/release/Panes.exe, README.md, LICENSE, THIRD_PARTY_NOTICES.md, THIRD_PARTY_LICENSES.txt -DestinationPath $zip
+          $sums = foreach ($f in @($setup, $zip)) {
+            $hash = (Get-FileHash $f -Algorithm SHA256).Hash.ToLower()
+            "$hash  $(Split-Path $f -Leaf)"
+          }
+          $sums | Out-File -FilePath "dist/SHA256SUMS.txt" -Encoding ascii
+
+      - name: Create GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $version = $tag -replace '^v', ''
+          # This version's section of CHANGELOG.md, plus how to install.
+          $lines = Get-Content CHANGELOG.md
+          $start = [Array]::IndexOf($lines, "## $version")
+          $notes = @()
+          if ($start -ge 0) {
+            for ($i = $start + 1; $i -lt $lines.Count -and $lines[$i] -notmatch '^## '; $i++) { $notes += $lines[$i] }
+          }
+          $install = @(
+            '', '### Install',
+            "Download **Panes-Setup-$tag.exe** below and run it. If Windows says *Windows protected your PC*, click **More info, Run anyway** (Panes is free and not signed with a paid certificate).",
+            '', "Prefer no installer? Use **Panes-$tag-windows-x64-portable.zip**. Checksums are in **SHA256SUMS.txt**."
+          )
+          ($notes + $install) -join "`n" | Out-File -FilePath notes.md -Encoding utf8
+          gh release create $tag (Get-ChildItem dist).FullName --title "Panes $tag" --notes-file notes.md

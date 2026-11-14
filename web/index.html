@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Panes</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Environment from the host (window backdrop, theme). A plain browser
+    // (design previews) gets sensible defaults.
+    (function () {
+      var env = window.__PANES_ENV || { mica: false };
+      document.documentElement.classList.toggle('mica', !!env.mica);
+    })();
+  </script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+</body>
+</html>

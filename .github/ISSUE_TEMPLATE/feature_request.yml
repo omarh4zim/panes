@@ -1,0 +1,16 @@
+name: Idea or feature request
+description: Suggest something that would make Panes better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would you like Panes to do, and what would you use it for?
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Your setup
+      description: Your monitor(s) and the split you use, if it matters for the idea.
